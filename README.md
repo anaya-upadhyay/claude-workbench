@@ -1,6 +1,8 @@
 # claude-workbench
 
-My workbench for Claude: plugins (mods) now, more tools to come. The repository is a Claude Code plugin marketplace: each plugin lives in its own folder under `plugins/`, and `.claude-plugin/marketplace.json` lists them all.
+Building everyday tools for Claude.
+
+I created this repo to hold what I use daily with Claude: plugins and skills now, more to come. It is a Claude Code plugin marketplace: each plugin lives in its own folder under `plugins/`, and `.claude-plugin/marketplace.json` lists them all.
 
 ## Plugins
 
@@ -27,11 +29,24 @@ Answer `y` to add the marketplace, then pick a scope.
 - If the app does not let the plugin write into the box, the rewrite is copied to your clipboard and a toast tells you to paste it.
 - Each rewrite is one Sonnet call at low effort and counts toward your session cost. Change the model or the rewrite rules at the top of `plugins/prompt-master/hooks/register.tsx` (`MODEL`, `SYSTEM`).
 
-## Adding a plugin
+## Using session-log
 
-1. Put the plugin in `plugins/<name>/`, with `.claude-plugin/plugin.json` whose `name` is `<name>`.
-2. Add an entry to `.claude-plugin/marketplace.json`: `{ "name": "<name>", "source": "./plugins/<name>" }`.
-3. Run `claude plugin validate plugins/<name>` and add a row to the table above.
+- **Run it:** at the end of a working session, say "session log", "daily log" or "what did we do today", or type `/session-log`.
+- **What you get:** a standup log in Google Chat markdown. The date first, then *Before Lunch*, *After Lunch* and *At Home*, showing only the parts of the day the session covered.
+- **Bullets:** a flat list, one outcome per bullet, past tense, each starting with its ticket number (or a short topic word when there is no ticket). At most 3 bullets per ticket, 8 to 12 in all.
+- **Times:** work is placed by commit timestamps, never guessed. Things Claude cannot see, such as meetings or chats, get a `<!-- fill: ... -->` placeholder for you to complete.
+- **Stays in chat:** nothing is saved, committed or pushed. Paste an earlier log first and it matches that log's formatting.
+
+```
+**Date: 2026-12-06**
+
+*Before Lunch*
+- #13169 Traced duplicate status writes → retry handler fires twice.
+- #13169 Fixed save button state → build clean, pushed.
+
+*After Lunch*
+- #13388 Deployed to develop and qa → cherry-pick conflicts resolved.
+```
 
 ## License
 
