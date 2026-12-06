@@ -1,0 +1,20 @@
+{
+  "name": "user-guide",
+  "version": "0.1.0",
+  "description": "Write a screenshot-illustrated user guide (.docx) for any feature of a web app: reads the code for the real workflow and labels, captures read-only screenshots with Playwright, and builds a Word guide for stakeholders, admins, QA and support.",
+  "author": {
+    "name": "Anaya Upadhyay",
+    "url": "https://github.com/anaya-upadhyay"
+  },
+  "keywords": [
+    "documentation",
+    "user-guide",
+    "screenshots",
+    "playwright",
+    "docx",
+    "qa",
+    "support"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/anaya-upadhyay/claude-workbench"
+}

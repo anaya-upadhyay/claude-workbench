@@ -1,0 +1,71 @@
+{
+  "product": "Acme Portal",
+  "title": "Roles and Permissions",
+  "subtitle": "User guide for administrators, QA and support",
+  "footer": "Acme Portal Roles and Permissions User Guide",
+  "author": "Your Name",
+  "shotsDir": "screenshots",
+  "theme": { "font": "Arial", "accent": "1F6F8B", "heading": "1F3864", "pageSize": "A4" },
+  "intro": [
+    "This guide explains how an administrator sets up a role, decides what it can do, gives it to a user, and checks what that user ends up with.",
+    "The screenshots were taken on the UAT environment (`uat.example.com`) on 2 December 2026, using the **Reviewer** role and the test user **Test User**. No data was changed while capturing them.",
+    "**Related work items:** #1234, #1235."
+  ],
+  "sections": [
+    {
+      "heading": "1. Who this guide is for",
+      "blocks": [
+        { "type": "p", "text": "Different readers need different parts of this guide. Everyone should read sections 2 and 3." },
+        {
+          "type": "table",
+          "headers": ["If you are…", "Read"],
+          "widths": [3, 2],
+          "rows": [
+            ["A business stakeholder", "Sections 2, 3 and 7"],
+            ["An administrator", "Sections 2 to 7"],
+            ["A QA engineer", "Sections 2 to 7, then 9"]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "2. The key ideas, in plain words",
+      "blocks": [
+        { "type": "h3", "text": "Role" },
+        { "type": "p", "text": "A named bundle of permissions, such as **Reviewer**. Instead of giving a person forty separate permissions, you give them one role." },
+        { "type": "h3", "text": "Assignment scope" },
+        { "type": "p", "text": "Where a role is allowed to be given to a person. It does not change what the role grants." },
+        { "type": "bullets", "items": ["**Global only:** not tied to any account.", "**Account only:** for one specific account.", "**Both:** either way."] }
+      ],
+      "pageBreakAfter": true
+    },
+    {
+      "heading": "3. Creating a new role",
+      "blocks": [
+        {
+          "type": "steps",
+          "items": [
+            "On the Role Management page, click **Add New**.",
+            "Enter a **Name** and a **Claim Name**.",
+            "Click **Save**. You will see \"Role Created Successfully\"."
+          ]
+        },
+        { "type": "figure", "image": "02-add-new-role.png", "caption": "The Add New Role page. Name, Claim Name and Assignment Scope are required." },
+        { "type": "note", "text": "The system does not check that a claim name is unique, so check the roles list first." }
+      ]
+    },
+    {
+      "heading": "9. For QA: test cases",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["ID", "Preconditions", "Steps", "Expected result", "Priority"],
+          "widths": [1, 2, 2.6, 2.8, 1],
+          "rows": [
+            ["RP-01", "Admin with Role:Create", "Roles → Add New, fill Name and Claim Name, Save", "\"Role Created Successfully\", Permissions tab opens", "High"]
+          ]
+        }
+      ]
+    }
+  ]
+}

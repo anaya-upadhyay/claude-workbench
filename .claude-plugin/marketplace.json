@@ -13,6 +13,11 @@
       "name": "session-log",
       "source": "./plugins/session-log",
       "description": "Skill that turns a session into a short, time-bucketed standup log, one outcome per bullet."
+    },
+    {
+      "name": "user-guide",
+      "source": "./plugins/user-guide",
+      "description": "Skill that writes a screenshot-illustrated Word user guide for one web-app feature, from its code and read-only Playwright captures."
     }
   ]
 }

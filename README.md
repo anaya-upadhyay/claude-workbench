@@ -10,6 +10,7 @@ I created this repo to hold what I use daily with Claude: plugins and skills now
 |---|---|
 | [prompt-master](plugins/prompt-master) | Adds a **✨ Prompt Master** button above the prompt box and a `/prompt-master` command. Both rewrite your rough prompt into a clearer, better-structured one, put it back in the box for you to review, and offer Undo. |
 | [session-log](plugins/session-log) | A skill. Say "session log" or run `/session-log` at the end of a session to get a standup-style log of what you did, grouped into Before Lunch / After Lunch / At Home, one outcome per bullet. |
+| [user-guide](plugins/user-guide) | A skill. Ask for a user guide, manual or walkthrough of a web-app feature and get a Word document with screenshots, step-by-step sections, QA test cases and a support troubleshooting table. |
 
 ## Install
 
@@ -18,6 +19,7 @@ At the prompt of a Claude Code session, type:
 ```
 /plugin install prompt-master --marketplace anaya-upadhyay/claude-workbench
 /plugin install session-log --marketplace anaya-upadhyay/claude-workbench
+/plugin install user-guide --marketplace anaya-upadhyay/claude-workbench
 ```
 
 Answer `y` to add the marketplace, then pick a scope.
@@ -47,6 +49,15 @@ Answer `y` to add the marketplace, then pick a scope.
 *After Lunch*
 - #13388 Deployed to develop and qa → cherry-pick conflicts resolved.
 ```
+
+## Using user-guide
+
+- **Run it:** ask in your own words, naming the feature, where its code lives, the environment to capture from and a test user. For example: *"Create a user guide with screenshots for the invoice approval screen. Code is in `src/app/modules/invoices`, capture from https://uat.example.com, test user is qa.approver@example.com."*
+- **How it works:** it agrees the scope with you, reads the feature's code for the real workflow and exact on-screen labels, shows you the planned screenshots, captures them, builds the .docx and checks the rendered pages before handing over.
+- **What you get:** one Word guide for business stakeholders, administrators, QA, support and developers: title page, contents, numbered steps with captioned figures, QA test cases, a support troubleshooting table and a "Things to be aware of" section for gaps found in the code.
+- **Read-only capture:** a visible browser opens and you sign in yourself. The script never types credentials and never saves, submits, confirms or deletes anything; a dialog it opens is cancelled straight after the shot.
+- **Needs:** Node 18+, Playwright with Chromium, the `docx` npm package, Python 3 with `pymupdf`, and Microsoft Word (Windows) or LibreOffice. Details in [plugins/user-guide/README.md](plugins/user-guide/README.md).
+- **Privacy:** screenshots show whatever is on screen, so use test users and test records. Delete the `.profile` folder next to the capture script when done; it holds your signed-in session.
 
 ## License
 
