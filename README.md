@@ -1,6 +1,6 @@
-# claude-plugins
+# claude-workbench
 
-My collection of Claude Code plugins (mods). The repository is a plugin marketplace: each plugin lives in its own folder under `plugins/`, and `.claude-plugin/marketplace.json` lists them all.
+My workbench for Claude: plugins (mods) now, more tools to come. The repository is a Claude Code plugin marketplace: each plugin lives in its own folder under `plugins/`, and `.claude-plugin/marketplace.json` lists them all.
 
 ## Plugins
 
@@ -13,7 +13,7 @@ My collection of Claude Code plugins (mods). The repository is a plugin marketpl
 At the prompt of a Claude Code session, type:
 
 ```
-/plugin install prompt-master --marketplace anaya-upadhyay/claude-plugins
+/plugin install prompt-master --marketplace anaya-upadhyay/claude-workbench
 ```
 
 Answer `y` to add the marketplace, then pick a scope.
