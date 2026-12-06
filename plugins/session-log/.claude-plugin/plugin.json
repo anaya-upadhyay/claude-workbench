@@ -1,0 +1,11 @@
+{
+  "name": "session-log",
+  "version": "0.1.0",
+  "description": "Skill that turns a Claude Code session into a short, time-bucketed standup log (Before Lunch / After Lunch / At Home), one outcome per bullet.",
+  "author": {
+    "name": "Anaya Upadhyay",
+    "url": "https://github.com/anaya-upadhyay"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/anaya-upadhyay/claude-workbench"
+}

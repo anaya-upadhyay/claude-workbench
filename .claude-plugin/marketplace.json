@@ -1,11 +1,18 @@
 {
   "name": "claude-workbench",
-  "owner": { "name": "Anaya Upadhyay" },
+  "owner": {
+    "name": "Anaya Upadhyay"
+  },
   "plugins": [
     {
       "name": "prompt-master",
       "source": "./plugins/prompt-master",
       "description": "One-click button and /prompt-master command that rewrite a rough prompt into a clearer, better-structured one before you send it."
+    },
+    {
+      "name": "session-log",
+      "source": "./plugins/session-log",
+      "description": "Skill that turns a session into a short, time-bucketed standup log, one outcome per bullet."
     }
   ]
 }

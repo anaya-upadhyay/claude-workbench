@@ -7,6 +7,7 @@ My workbench for Claude: plugins (mods) now, more tools to come. The repository 
 | Plugin | What it does |
 |---|---|
 | [prompt-master](plugins/prompt-master) | Adds a **✨ Prompt Master** button above the prompt box and a `/prompt-master` command. Both rewrite your rough prompt into a clearer, better-structured one, put it back in the box for you to review, and offer Undo. |
+| [session-log](plugins/session-log) | A skill. Say "session log" or run `/session-log` at the end of a session to get a standup-style log of what you did, grouped into Before Lunch / After Lunch / At Home, one outcome per bullet. |
 
 ## Install
 
@@ -14,6 +15,7 @@ At the prompt of a Claude Code session, type:
 
 ```
 /plugin install prompt-master --marketplace anaya-upadhyay/claude-workbench
+/plugin install session-log --marketplace anaya-upadhyay/claude-workbench
 ```
 
 Answer `y` to add the marketplace, then pick a scope.
