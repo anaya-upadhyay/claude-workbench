@@ -1,0 +1,11 @@
+{
+  "name": "anaya-claude-plugins",
+  "owner": { "name": "Anaya Upadhyay" },
+  "plugins": [
+    {
+      "name": "prompt-master",
+      "source": "./plugins/prompt-master",
+      "description": "One-click button and /prompt-master command that rewrite a rough prompt into a clearer, better-structured one before you send it."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Type files Claude Code generates when it loads a plugin
+.claude-plugin/types/
+plugins/*/.claude-plugin/types/
+
+node_modules/
+*.plugin
+.DS_Store
+Thumbs.db

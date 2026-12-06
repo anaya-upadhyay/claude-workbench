@@ -1,0 +1,12 @@
+{
+  "name": "prompt-master",
+  "version": "0.1.0",
+  "description": "One-click button that rewrites the rough prompt in your box into a clearer, better-structured one before you send it.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Anaya Upadhyay",
+    "url": "https://github.com/anaya-upadhyay"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/anaya-upadhyay/claude-plugins"
+}
