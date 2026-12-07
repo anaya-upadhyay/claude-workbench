@@ -18,6 +18,11 @@
       "name": "user-guide",
       "source": "./plugins/user-guide",
       "description": "Skill that writes a screenshot-illustrated Word user guide for one web-app feature, from its code and read-only Playwright captures."
+    },
+    {
+      "name": "deploy-branch",
+      "source": "./plugins/deploy-branch",
+      "description": "Skill that cherry-picks one ticket's commits onto a fresh TICKET-for-TARGET branch off an environment branch, builds what they touch, pushes after OK and drafts the PR."
     }
   ]
 }

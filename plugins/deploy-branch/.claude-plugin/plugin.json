@@ -1,0 +1,12 @@
+{
+  "name": "deploy-branch",
+  "version": "0.1.0",
+  "description": "Skill that carries one ticket's commits to an environment branch: cuts TICKET-for-TARGET off origin/TARGET, pushes it unchanged, cherry-picks only that ticket's commits, builds what they touch, pushes after OK, and drafts the PR title and description.",
+  "author": {
+    "name": "Anaya Upadhyay",
+    "url": "https://github.com/anaya-upadhyay"
+  },
+  "keywords": ["git", "deploy", "cherry-pick", "release", "pull-request"],
+  "license": "MIT",
+  "repository": "https://github.com/anaya-upadhyay/claude-workbench"
+}

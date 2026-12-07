@@ -11,6 +11,7 @@ I created this repo to hold what I use daily with Claude: plugins and skills now
 | [prompt-master](plugins/prompt-master) | Adds a **✨ Prompt Master** button above the prompt box and a `/prompt-master` command. Both rewrite your rough prompt into a clearer, better-structured one, put it back in the box for you to review, and offer Undo. |
 | [session-log](plugins/session-log) | A skill. Say "session log" or run `/session-log` at the end of a session to get a standup-style log of what you did, grouped into Before Lunch / After Lunch / At Home, one outcome per bullet. |
 | [user-guide](plugins/user-guide) | A skill. Ask for a user guide, manual or walkthrough of a web-app feature and get a Word document with screenshots, step-by-step sections, QA test cases and a support troubleshooting table. |
+| [deploy-branch](plugins/deploy-branch) | A skill. Run `/deploy-branch <target> [ticket]` to carry one ticket's commits to an environment branch: a fresh `<ticket>-for-<target>` branch, cherry-picks, builds, a push after your OK, and a drafted PR. |
 
 ## Install
 
@@ -20,6 +21,7 @@ At the prompt of a Claude Code session, type:
 /plugin install prompt-master --marketplace anaya-upadhyay/claude-workbench
 /plugin install session-log --marketplace anaya-upadhyay/claude-workbench
 /plugin install user-guide --marketplace anaya-upadhyay/claude-workbench
+/plugin install deploy-branch --marketplace anaya-upadhyay/claude-workbench
 ```
 
 Answer `y` to add the marketplace, then pick a scope.
@@ -58,6 +60,15 @@ Answer `y` to add the marketplace, then pick a scope.
 - **Read-only capture:** a visible browser opens and you sign in yourself. The script never types credentials and never saves, submits, confirms or deletes anything; a dialog it opens is cancelled straight after the shot.
 - **Needs:** Node 18+, Playwright with Chromium, the `docx` npm package, Python 3 with `pymupdf`, and Microsoft Word (Windows) or LibreOffice. Details in [plugins/user-guide/README.md](plugins/user-guide/README.md).
 - **Privacy:** screenshots show whatever is on screen, so use test users and test records. Delete the `.profile` folder next to the capture script when done; it holds your signed-in session.
+
+## Using deploy-branch
+
+- **Run it:** `/deploy-branch <target> [ticket]`, for example `/deploy-branch qa 1234`, or say "deploy 1234 to qa". Without a ticket, it reads the number from your current branch name.
+- **Why:** long-lived feature branches drift far from the environment branches, so merging one would release everything on it. This takes a fresh branch from the environment and cherry-picks only the ticket's commits.
+- **What it does:** stashes local-only files, lists the ticket's commits for your OK, creates `<ticket>-for-<target>` from `origin/<target>` and pushes it unchanged, then cherry-picks with `-x`, keeping the target's code where they conflict.
+- **Builds:** the backend projects the commits touch must build with 0 errors, and warnings are compared with the target. The frontend build is tried too; a dependency problem is reported but doesn't stop the run.
+- **Ends with:** a summary, a push after your OK, and a PR title and description ready to copy. It never pushes to the environment branch, never force-pushes and never opens the PR.
+- **Settings:** environment branches, how tickets appear in commit subjects, local-only files and build commands have defaults in the skill. Override them per repository in `.claude/deploy-branch.md`.
 
 ## License
 
